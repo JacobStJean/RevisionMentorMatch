@@ -172,6 +172,15 @@ namespace MentorMatch.Data
 
                 // TODO: Une demande terminée sans mentor
                 // TODO: Ajouter une demande terminée avec mentor (ex.: complétée par Marc)
+                new DemandeMentorat
+                {
+                    Titre = "Introduction aux applications mobiles",
+                    Description = "Je veux apprendre les bases des apps mobiles avant le début du cours.",
+                    NumeroEtudiant = "2234569",
+                    Domaine = DomaineCompetence.AppMobiles,
+                    DateFin = dateAujourdhui.AddDays(-5),
+                    EtudiantMentorId = null
+                },
 
                 // ========================================
                 // DEMANDES EN COURS (actives avec mentor assigné)
@@ -179,6 +188,45 @@ namespace MentorMatch.Data
 
                 // TODO: Créer 2 demandes en cours avec le même mentor assigné (ex.: assignées à Sophie)
                 // TODO: Créer 2 autres demandes en cours avec différents mentor assignés
+                new DemandeMentorat
+                {
+                    Titre = "Introduction aux applications mobiles",
+                    Description = "Je veux apprendre les bases des apps mobiles avant le début du cours.",
+                    NumeroEtudiant = "2234569",
+                    Domaine = DomaineCompetence.AppMobiles,
+                    DateFin = dateAujourdhui.AddDays(30),
+                    EtudiantMentorId = mentors.FirstOrDefault(m => m.Prenom == "Sophie")?.Id
+                },
+
+                new DemandeMentorat
+                {
+                    Titre = "Introduction aux applications mobiles",
+                    Description = "Je veux apprendre les bases des apps mobiles avant le début du cours.",
+                    NumeroEtudiant = "2234563",
+                    Domaine = DomaineCompetence.AppMobiles,
+                    DateFin = dateAujourdhui.AddDays(30),
+                    EtudiantMentorId = mentors.FirstOrDefault(m => m.Prenom == "Sophie")?.Id
+                },
+
+                new DemandeMentorat
+                {
+                    Titre = "Introduction aux applications mobiles",
+                    Description = "Je veux apprendre les bases des apps mobiles avant le début du cours.",
+                    NumeroEtudiant = "2234561",
+                    Domaine = DomaineCompetence.AppMobiles,
+                    DateFin = dateAujourdhui.AddDays(30),
+                    EtudiantMentorId = mentors.FirstOrDefault(m => m.Prenom == "Julie")?.Id
+                },
+
+                new DemandeMentorat
+                {
+                    Titre = "Introduction aux applications mobiles",
+                    Description = "Je veux apprendre les bases des apps mobiles avant le début du cours.",
+                    NumeroEtudiant = "2234565",
+                    Domaine = DomaineCompetence.AppMobiles,
+                    DateFin = dateAujourdhui.AddDays(30),
+                    EtudiantMentorId = mentors.FirstOrDefault(m => m.Prenom == "Matthieu")?.Id
+                }
 
 
             };
