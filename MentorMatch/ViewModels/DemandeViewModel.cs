@@ -2,20 +2,32 @@
 using MentorMatch.Data.Models.TypesEnum;
 using MentorMatch.ViewModels.ViewModelsUtilitaires;
 using System;
+using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace MentorMatch.ViewModels
 {
-    public class DemandeViewModel : BaseViewModel
+    public class DemandeViewModel : ValidableViewModel
     {
         private readonly DemandeMentorat _demande;
 
         public DemandeViewModel(DemandeMentorat demande)
         {
             _demande = demande;
+
+            _errors.Add(nameof(Titre), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(Description), new ObservableCollection<ValidationResult>());
+            _errors.Add(nameof(NumeroEtudiant), new ObservableCollection<ValidationResult>());
+
+            Validate(Titre, nameof(Titre));
+            Validate(Description, nameof(Description));
+            Validate(NumeroEtudiant, nameof(NumeroEtudiant));
         }
 
         public int Id => _demande.Id;
 
+        [Required(ErrorMessage = "Le titre est requis")]
+        [StringLength(100, MinimumLength = 5, ErrorMessage = "Le titre doit etre entre 5 et 100 charactere")]
         public string Titre
         {
             get => _demande.Titre;
@@ -29,6 +41,8 @@ namespace MentorMatch.ViewModels
             }
         }
 
+        [Required(ErrorMessage = "La description est requise")]
+        [StringLength(500, MinimumLength = 10, ErrorMessage = "La description doit etre entre 10 et 500 charactere")]
         public string Description
         {
             get => _demande.Description;
@@ -42,12 +56,14 @@ namespace MentorMatch.ViewModels
             }
         }
 
+        [Required(ErrorMessage = "Le numero detudiant est requis")]
+        [RegularExpression(@"^\d{7}$", ErrorMessage = "Le numero detudiant doit contenir exactement 7 chiffre")]
         public string NumeroEtudiant
         {
             get => _demande.NumeroEtudiant;
             set
             {
-                if (_demande.NumeroEtudiant != value)
+                if (_demande.NumeroEtudiant != value && Validate(value))
                 {
                     _demande.NumeroEtudiant = value;
                     RaisePropertyChanged();
