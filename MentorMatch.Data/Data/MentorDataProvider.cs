@@ -20,6 +20,7 @@ namespace MentorMatch.Data.Data
         {
             return _context.EtudiantsMentors
                 .Include(m => m.Demandes)
+                .OrderBy(m => m.Prenom)
                 .ToList();
         }
 
@@ -35,7 +36,7 @@ namespace MentorMatch.Data.Data
 
             // TODO: Retirer return new List<EtudiantMentor>(); et compléter selon la description de la méthode (voir l'interface)
 
-            return _context.EtudiantsMentors.Include(m => m.Demandes).Where(m => m.CompetencePrincipale == domaine && m.Demandes.Count(d => aujourdhui <= d.DateFin) < MaxDemandesActives).OrderBy(m => m.Prenom).ToList());
+            return _context.EtudiantsMentors.Include(m => m.Demandes).Where(m => m.CompetencePrincipale == domaine && m.Demandes.Count(d => aujourdhui <= d.DateFin) < MaxDemandesActives).OrderBy(m => m.Prenom).ToList();
         }
     }
 }

@@ -42,7 +42,7 @@ namespace MentorMatch.Views
         {
             // TODO: Naviguer vers la page d'affichage des mentors
             
-            Frame.Navigate(typeof(AssignerMentorPage));
+            Frame.Navigate(typeof(AffichageMentorsPage));
         }
 
         private void btnGererDemandes_Click(object sender, RoutedEventArgs e)
@@ -50,5 +50,6 @@ namespace MentorMatch.Views
             // TODO: Naviguer vers la page de gestion des demandes
             Frame.Navigate(typeof(GestionDemandesPage));
         }
+
     }
 }

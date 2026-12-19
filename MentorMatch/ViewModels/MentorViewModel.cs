@@ -17,6 +17,8 @@ namespace MentorMatch.ViewModels
 
         public int Id => _mentor.Id;
 
+        public string Courriel => $"{Prenom}.{Nom}@cegepoutaouais.qc.ca".ToLowerInvariant();
+
         public string Nom
         {
             get => _mentor.Nom;
@@ -109,7 +111,19 @@ namespace MentorMatch.ViewModels
                 //  0 => Afficher Disponible (0/2)
                 //  1 => Afficher Disponible (1/2)
                 //  2 ou plus => Afficher Complet (2/2)
-                return "";
+                if (NombreDemandesActives == 0)
+                {
+                    return "Disponible (0/2)";
+                }
+                else if (NombreDemandesActives == 1)
+                {
+                    return "Disponible (1/2)";
+                }
+                else
+                {
+                    return "Complet (2/2)";
+                }
+
             }
         }
     }
