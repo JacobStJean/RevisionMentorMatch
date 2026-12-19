@@ -56,12 +56,33 @@ namespace MentorMatch.Views
 
         private async void btnSupprimer_Click(object sender, RoutedEventArgs e)
         {
+            // TODO: Compléter selon les exigences.
+
             if (ViewModel.DemandeSelectionnee is null)
             {
                 return;
             }
 
-            // TODO: Compléter selon les exigences.
+            ContentDialog dialogueSuppression = new ContentDialog
+            {
+                Title = "Retirer la demande",
+                Content = $"Voulez-vous vraiment supprimer la demande " +
+                          $"{ViewModel.DemandeSelectionnee.Titre} ",
+                PrimaryButtonText = "Supprimer",
+                CloseButtonText = "Annuler",
+                XamlRoot = this.XamlRoot
+            };
+
+            ContentDialogResult resultat =
+                await dialogueSuppression.ShowAsync();
+
+            if (resultat == ContentDialogResult.Primary)
+            {
+                ViewModel.SupprimerDemande();
+            }
+
+
+            
         }
 
         private async void btnAssignerOuRetirerMentor_Click(object sender, RoutedEventArgs e)
@@ -88,6 +109,7 @@ namespace MentorMatch.Views
                 if (resultat == ContentDialogResult.Primary)
                 {
                     // TODO: Compléter le retrait du mentor de la demande
+                    ViewModel.RetirerMentor();
                 }
             }
         }
